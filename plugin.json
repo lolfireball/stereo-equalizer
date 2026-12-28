@@ -1,0 +1,38 @@
+{
+  "name": "Stereo Equalizer",
+  "manufacturer": "lolfireball",
+  "version": "1.0.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "LHE5",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "StereoEQ",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Low"
+    },
+    {
+      "parameter": 3,
+      "label": "Mid"
+    },
+    {
+      "parameter": 6,
+      "label": "High"
+    },
+    {
+      "parameter": 2,
+      "label": "Mid Freq"
+    }
+  ],
+  "shiftKnobs": [],
+  "file32": "VST/stereo-equalizer-arm32.so",
+  "file64": "VST/stereo-equalizer-arm64.so",
+  "description": "Stereo Equalizer: stepped three band equalizer with coupled controls and an IN button per channel.",
+  "author": "lolfireball",
+  "url": "https://github.com/lolfireball/stereo-equalizer",
+  "license": "MIT"
+}
