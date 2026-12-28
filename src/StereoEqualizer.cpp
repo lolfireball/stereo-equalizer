@@ -6,6 +6,7 @@
 #include "mpc_plugin.h"
 #include "Circuit.h"
 #include "Oversampler.h"
+#include "Analog.h"
 
 namespace {
 
@@ -99,7 +100,7 @@ mpc::PluginInfo makeInfo()
     i.name = "Stereo Equalizer";
     i.vendor = "lolfireball";
     i.uniqueId = MPC_FOURCC('L', 'H', 'E', '5');
-    i.version = 1000;
+    i.version = 1200;
     return i;
 }
 
@@ -123,7 +124,13 @@ public:
         addParam(choiceParam("in_r", "In R", {"Off", "On"}, 1));
     }
 
-    void prepare(double sampleRate, int) override { rate_ = sampleRate > 1000.0 ? sampleRate : 44100.0; reset(); }
+    void prepare(double sampleRate, int) override
+    {
+        rate_ = sampleRate > 1000.0 ? sampleRate : 44100.0;
+        const double fs = rate_ * (rate_ < 64000.0 ? 2 : 1);
+        for (int c = 0; c < 2; ++c) { inTrafo_[c].prepare(fs); outTrafo_[c].prepare(fs); }
+        reset();
+    }
 
     // The MPC draws the knobs from its own copy of the values, so report every value after a state load.
     // (The one byte of extra state only makes sure that loadExtraState() is called.)
@@ -136,6 +143,12 @@ public:
         if (loaded_.exchange(false)) notifyAll();   // again, in case the host was not listening during the load
         low_.clear(); mid_.clear(); high_.clear();
         for (int c = 0; c < 2; ++c) { up_[c] = down_[c] = eq::HalfBand(); wet_[c] = -1.0; dcIn_[c] = dcOut_[c] = 0.0; }
+        const double fs = rate_ * (rate_ < 64000.0 ? 2 : 1);
+        for (int c = 0; c < 2; ++c)
+        {
+            inTrafo_[c].clear(); outTrafo_[c].clear();
+            for (int n = 0; n < 2; ++n) noise_[c][n].prepare(fs, 0x9E3779B9u * (uint32_t)(2 * c + n + 1));
+        }
     }
 
     bool formatValue(int index, float plain, std::string& out) override
@@ -175,14 +188,16 @@ public:
             {
                 for (int c = 0; c < 2; ++c)
                 {
-                    const double dry = block[c][k];
-                    const double v = mid_.run(c, high_.run(c, low_.run(c, dry)));
+                    const double dry = inTrafo_[c].run(block[c][k]);
+                    const double v = mid_.run(c, high_.run(c, low_.run(c, dry + noise_[c][0].next())));
                     // the unit's output coupling capacitors: removes any offset a switch leaves behind (0.3 Hz)
                     const double y = v - dcIn_[c] + dcR * dcOut_[c];
                     dcIn_[c] = v; dcOut_[c] = y;
                     if (wet_[c] < target[c]) wet_[c] = wet_[c] + step > 1.0 ? 1.0 : wet_[c] + step;
                     if (wet_[c] > target[c]) wet_[c] = wet_[c] - step < 0.0 ? 0.0 : wet_[c] - step;
-                    block[c][k] = dry + wet_[c] * (y - dry);   // IN off: flat, with the same delay as the other side
+                    // IN off takes out the filters only: as in the unit (S8), transformers and output stage stay.
+                    const double mix = dry + wet_[c] * (y - dry);
+                    block[c][k] = outTrafo_[c].run(eq::outputStage(mix + noise_[c][1].next()));
                 }
                 low_.advance(); high_.advance(); mid_.advance();
             }
@@ -194,6 +209,8 @@ public:
 private:
     Stage low_, high_, mid_;
     eq::HalfBand up_[2], down_[2];
+    eq::Transformer inTrafo_[2], outTrafo_[2];
+    eq::Noise noise_[2][2];
     double wet_[2] = { -1.0, -1.0 };
     double dcIn_[2] = {}, dcOut_[2] = {};
     double rate_ = 44100.0;

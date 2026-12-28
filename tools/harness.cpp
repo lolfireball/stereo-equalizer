@@ -30,8 +30,9 @@ int main(int, char** argv)
         {
             for (int p = 0; p < 9; ++p) set(p, v[p]);
             restart();
-            std::fill(l.begin(), l.end(), 0.f); std::fill(r.begin(), r.end(), 0.f); l[0] = r[0] = 1.f;
+            std::fill(l.begin(), l.end(), 0.f); std::fill(r.begin(), r.end(), 0.f); l[0] = r[0] = 0.125f;   // small: stays clear of the output stage's limit
             run(l.data(), r.data(), N);
+            for (auto& s : l) s *= 8.f;
             fwrite(l.data(), 4, N, stdout);
         }
     }

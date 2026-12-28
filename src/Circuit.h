@@ -1,6 +1,6 @@
 // Circuit.h - the equalizer circuit (W 495 B schematic, 30.3.81), solved as a linear network.
 // When a switch moves, the network is reduced to a small state-space model (trapezoidal rule, one state per
-// capacitor). No allocation: safe on the audio thread. Op amps are ideal. Transformers are not modelled.
+// capacitor). No allocation: safe on the audio thread. Op amps are ideal. Transformers and noise are in Analog.h.
 #ifndef EQ_CIRCUIT_H
 #define EQ_CIRCUIT_H
 #include <cmath>
