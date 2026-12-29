@@ -1,5 +1,4 @@
 {
-  "$schema": "../../../../mpc-plugin-builder-sdk/schemas/presets.schema.json",
   "comment": "Conservative starting points for the W 495 B style three-band EQ. These are practical translations of common EQ targets, not documented historical hardware recipes. All presets engage both channels.",
   "presets": [
     {
