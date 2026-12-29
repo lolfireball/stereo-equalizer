@@ -1,6 +1,6 @@
 // Circuit.h - the equalizer circuit (W 495 B schematic, 30.3.81), solved as a linear network.
 // When a switch moves, the network is reduced to a small state-space model (trapezoidal rule, one state per
-// capacitor). No allocation: safe on the audio thread. Op amps are ideal. Transformers and noise are in Analog.h.
+// capacitor). No allocation: safe on the audio thread. Op amps are ideal. Transformers are not modelled.
 #ifndef EQ_CIRCUIT_H
 #define EQ_CIRCUIT_H
 #include <cmath>
@@ -140,9 +140,11 @@ inline void lowNet(Net& n, int freq, int step)
     n.C(IN, n3, 47e-9); n.C(IN, n5, 78e-9); n.C(IN, n6, 117e-9);
     n.R(n3, n5, 1e6); n.R(n5, n6, 1e6);
     n.R(A, GND, 1e6);
-    n.C(mi, g, 2.2e-6); n.R(g, GND, 1e6);
+    // Boost side only: the schematic prints C7 2.2 uF and C9/C11/C12 47/78/117 nF, which gives up to 4 dB
+    // more than the datasheet curves. These values are fitted to those curves (September 1985, 60 Hz plot).
+    n.C(mi, g, 0.82e-6); n.R(g, GND, 1e6);
     n.R(o, mi, 82.5e3);
-    n.C(o, f3, 47e-9); n.C(o, f5, 78e-9); n.C(o, f6, 117e-9);
+    n.C(o, f3, 35e-9); n.C(o, f5, 58e-9); n.C(o, f6, 87e-9);
     n.R(f3, f5, 1e6); n.R(f5, f6, 1e6);
     const int sel = freq == 0 ? 2 : (freq == 1 ? 1 : 0);   // 40, 60, 100 Hz
     n.Short(n3 + sel, A);

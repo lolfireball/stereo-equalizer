@@ -100,7 +100,7 @@ mpc::PluginInfo makeInfo()
     i.name = "Stereo Equalizer";
     i.vendor = "lolfireball";
     i.uniqueId = MPC_FOURCC('L', 'H', 'E', '5');
-    i.version = 1200;
+    i.version = 1300;
     return i;
 }
 

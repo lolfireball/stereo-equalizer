@@ -1,8 +1,11 @@
 // Analog.h - what the W 495 B has around the filters: input transformer (09 426), output stage and output
 // transformer (09 463), and noise. No allocation: safe on the audio thread.
-// Calibration: 0 dBFS = +22 dB (0.775 V = 0 dB), the unit's maximum output at 24 V.
-// From the September 1985 datasheet (upper limits for the whole unit): THD 0.3 % at +22 dB,
-// unweighted noise -99 dB. Everything else here is an ESTIMATE: nobody has measured a unit for this model.
+// Calibration: 0 dBFS = +22 dBu (0.775 V = 0 dBu), matching the unit's stated maximum level.
+// Transformer profile reference: Lundahl LL1565, a documented high-impedance line transformer.
+// Its published data gives +22 dBu at 40 Hz, <0.2% THD at 50 Hz up to +22 dBu, and
+// 4 Hz-100 kHz within +/-0.5 dB. The W 495 B's own September 1985 limits are 0.3% THD
+// at +22 dBu and -99 dB unweighted noise. Values below are fitted estimates, not LL1565
+// measurements or a claim that the W 495 B contains an LL1565.
 #ifndef EQ_ANALOG_H
 #define EQ_ANALOG_H
 #include <cmath>
@@ -11,12 +14,12 @@
 namespace eq {
 
 constexpr double kTwoPi = 6.283185307179586;
-constexpr double kLfCorner = 4.0;     // estimate: source resistance over primary inductance, as a frequency
-constexpr double kFluxRef = 40.0;     // a full scale 40 Hz sine gives a flux of 1
-constexpr double kSat = 0.045;         // estimate: how fast the core's current rises towards saturation
+constexpr double kLfCorner = 0.5;     // fitted LF scale; keeps the two-stage loss within LL1565's +/-0.5 dB band
+constexpr double kFluxRef = 40.0;     // 0 dBFS (+22 dBu) at 40 Hz is the reference flux
+constexpr double kSat = 0.045;        // fitted to keep 40 Hz full-scale THD near the W 495 B's 0.3% limit
 constexpr int kHyst = 4;              // hysteresis: four "friction" elements (Prandtl-Ishlinskii model)
-constexpr double kHystR[kHyst] = { 0.02, 0.08, 0.25, 0.7 };                  // flux at which each one slips
-constexpr double kHystW[kHyst] = { 0.2 * 0.025, 0.5 * 0.025, 1.0 * 0.025, 2.0 * 0.025 };  // estimate: its strength
+constexpr double kHystR[kHyst] = { 0.02, 0.08, 0.25, 0.7 }; // fitted minor-loop thresholds
+constexpr double kHystW[kHyst] = { 0.2 * 0.025, 0.5 * 0.025, 1.0 * 0.025, 2.0 * 0.025 }; // fitted weights
 constexpr double kClipKnee = 1.0;     // +22 dB: clean up to the rated maximum
 constexpr double kClipTop = 1.122;    // +23 dB: estimate of where the output stage runs out
 

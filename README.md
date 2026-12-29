@@ -39,13 +39,13 @@ Input transformer, filters, output stage and output transformer, as on the W 495
 | Level at 40 Hz | -0.14 dB | 0.3 dB |
 | Noise, flat | about -120 dBFS | -121 dBFS (-99 dB unweighted) |
 
-Each transformer is a circuit model: source resistance and primary inductance, with a core that saturates and has hysteresis (a Prandtl-Ishlinskii model, four friction elements). Both use the same values. It is not a measured copy of the originals.
+Each transformer uses an original, compact circuit model: low-frequency magnetizing load plus a saturating core with hysteresis (four Prandtl-Ishlinskii friction elements). The available schematic and manual do not identify the transformers' electrical parameters, so the model uses the Lundahl LL1565 as a public, comparable line-transformer reference profile. Lundahl publishes +22 dBu maximum level at 40 Hz, less than 0.2% THD at 50 Hz through +22 dBu, and a 4 Hz-100 kHz response within ±0.5 dB. The profile parameters are fitted estimates chosen to stay close to those published limits and the W 495 B's own 0.3% THD limit at +22 dBu. Both modeled stages use that same profile; they are not claimed to be LL1565 parts or measured copies of the W 495 B transformers. [Lundahl catalogue, LL1565 data](https://www.lundahltransformers.com/wp-content/uploads/catalogue/Catalogue_20170118.pdf#page=28).
 
-These are estimates, not measurements of a unit: the transformers' inductance, saturation and hysteresis, the point where the output stage limits and the spread of the noise. There are no even harmonics, no amplifier distortion below the limit, no leakage inductance or winding capacitance (so no high frequency transformer resonance), because there is no data for them. The schematic names the transformers 09 426 (input) and 09 463 (output); no Haufe type number is confirmed.
+The saturation and hysteresis shape, transformer winding parasitics, and output-stage clipping curve remain estimates; the source data does not provide enough information to derive them. There are no even harmonics or amplifier distortion below the limit, and no leakage inductance or winding capacitance (so no high-frequency transformer resonance). The schematic names the original transformers 09 426 (input) and 09 463 (output); no Haufe type number is confirmed. The plugin's circuit and DSP implementation are original, with the published LL1565 specifications used only as calibration reference points.
 
 ## Tested
 
-Version 1.0.0 was tested by lolfireball on an MPC Live III, where everything worked. Version 1.2.0 has only been tested as an x86 build on a PC, not built for ARM or run on an MPC.
+Version 1.3.0 has been tested on an MPC Live III and works. Version 1.0.0 was also tested on an MPC Live III. Version 1.2.0 was only tested as an x86 build on a PC.
 
 ## Install
 

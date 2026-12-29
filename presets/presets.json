@@ -1,0 +1,669 @@
+{
+  "$schema": "../../../../mpc-plugin-builder-sdk/schemas/presets.schema.json",
+  "comment": "Conservative starting points for the W 495 B style three-band EQ. These are practical translations of common EQ targets, not documented historical hardware recipes. All presets engage both channels.",
+  "presets": [
+    {
+      "number": 0,
+      "folder": "General",
+      "name": "Basic Tone",
+      "comment": "Flat EQ with both channels engaged.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "1 kHz",
+        "mid_gain": "0",
+        "mid_q": "Middle",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      }
+    },
+    {
+      "folder": "Drums",
+      "name": "Kick Weight",
+      "comment": "Adds restrained low shelf weight and a little upper-mid beater definition.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "+2",
+        "mid_freq": "2.8 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Middle",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 1
+    },
+    {
+      "folder": "Drums",
+      "name": "Kick Tight",
+      "comment": "Reduces low weight and boxiness; the W 495 has no high-pass filter.",
+      "values": {
+        "low_freq": "40 Hz",
+        "low_gain": "-2",
+        "mid_freq": "350 Hz",
+        "mid_gain": "-2",
+        "mid_q": "Middle",
+        "high_freq": "7 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 2
+    },
+    {
+      "folder": "Drums",
+      "name": "Snare Crack",
+      "comment": "Presence lift with a small low-mid reduction to ease boxiness.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "2 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Middle",
+        "high_freq": "10 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 3
+    },
+    {
+      "folder": "Drums",
+      "name": "Overhead Air",
+      "comment": "Gentle air shelf and a modest reduction of low-mid buildup.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "-2",
+        "mid_freq": "500 Hz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "14 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 4
+    },
+    {
+      "folder": "Bass",
+      "name": "Bass Foundation",
+      "comment": "Adds low-end support while opening upper harmonics slightly.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "+2",
+        "mid_freq": "700 Hz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "7 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 5
+    },
+    {
+      "folder": "Bass",
+      "name": "Bass Definition",
+      "comment": "Trims excess low shelf and highlights note definition around the upper mids.",
+      "values": {
+        "low_freq": "40 Hz",
+        "low_gain": "-2",
+        "mid_freq": "1.4 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Middle",
+        "high_freq": "7 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 6
+    },
+    {
+      "folder": "Guitar",
+      "name": "Electric Guitar Focus",
+      "comment": "A small low-mid cut and presence lift for a denser guitar part.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "-2",
+        "mid_freq": "2 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Middle",
+        "high_freq": "7 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 7
+    },
+    {
+      "folder": "Guitar",
+      "name": "Acoustic Presence",
+      "comment": "Adds pick presence and a restrained top shelf.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "-2",
+        "mid_freq": "2.8 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 8
+    },
+    {
+      "folder": "Keys",
+      "name": "Piano Clarity",
+      "comment": "Lightly reduces low-mid thickness and opens the piano top end.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "-2",
+        "mid_freq": "500 Hz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 9
+    },
+    {
+      "folder": "Keys",
+      "name": "Synth Body",
+      "comment": "Adds low foundation and a broad midrange lift for a thin synth part.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "+2",
+        "mid_freq": "700 Hz",
+        "mid_gain": "+2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 10
+    },
+    {
+      "folder": "Vocals",
+      "name": "Vocal Presence",
+      "comment": "Modest presence and air lift with a small low-mid cleanup.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "-2",
+        "mid_freq": "2 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Middle",
+        "high_freq": "10 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 11
+    },
+    {
+      "folder": "Vocals",
+      "name": "Vocal Warmth",
+      "comment": "Adds a little low shelf body and softens upper-mid edge.",
+      "values": {
+        "low_freq": "100 Hz",
+        "low_gain": "+2",
+        "mid_freq": "2.8 kHz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 12
+    },
+    {
+      "folder": "Vocals",
+      "name": "Vocal Air",
+      "comment": "A subtle high shelf for openness; adjust by ear for sibilance.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "1 kHz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "14 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 13
+    },
+    {
+      "folder": "Mix",
+      "name": "Mix Weight and Air",
+      "comment": "Gentle broad low and high shelves for a restrained overall tilt.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "+2",
+        "mid_freq": "1 kHz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "14 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 14
+    },
+    {
+      "folder": "Mix",
+      "name": "Mix Smooth",
+      "comment": "Small low-mid and top-end reductions to soften a bright, crowded mix.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "500 Hz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "-2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 15
+    },
+    {
+      "folder": "Mix",
+      "name": "Mix Clarity",
+      "comment": "Subtle low-mid reduction and a small upper shelf lift.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "350 Hz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 16
+    },
+    {
+      "folder": "Drums",
+      "name": "Tom Body",
+      "comment": "Adds restrained low body and a broad attack lift. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "+2",
+        "mid_freq": "500 Hz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "7 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 17
+    },
+    {
+      "folder": "Drums",
+      "name": "Drum Bus Glue Tone",
+      "comment": "Small low shelf weight and a little air for a drum bus. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "+2",
+        "mid_freq": "1 kHz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 18
+    },
+    {
+      "folder": "Drums",
+      "name": "Cymbal Softener",
+      "comment": "Takes the edge off the top and trims low-mid wash. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "-2",
+        "mid_freq": "500 Hz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "-2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 19
+    },
+    {
+      "folder": "Bass",
+      "name": "Bass Round",
+      "comment": "Adds low shelf body and smooths upper-mid bite. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "100 Hz",
+        "low_gain": "+2",
+        "mid_freq": "1.4 kHz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "7 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 20
+    },
+    {
+      "folder": "Bass",
+      "name": "Bass Pick Clarity",
+      "comment": "A small presence lift for pick or finger definition. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "1.4 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Middle",
+        "high_freq": "7 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 21
+    },
+    {
+      "folder": "Guitar",
+      "name": "Electric Guitar Smooth",
+      "comment": "Reduces upper-mid edge while retaining a little body. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "2.8 kHz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 22
+    },
+    {
+      "folder": "Guitar",
+      "name": "Acoustic Guitar Body",
+      "comment": "Adds a little body and smooths a sharp upper-mid tone. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "100 Hz",
+        "low_gain": "+2",
+        "mid_freq": "2 kHz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 23
+    },
+    {
+      "folder": "Keys",
+      "name": "Piano Weight",
+      "comment": "Adds low piano weight with a gentle top lift. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "+2",
+        "mid_freq": "350 Hz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 24
+    },
+    {
+      "folder": "Keys",
+      "name": "Electric Piano Warmth",
+      "comment": "A soft low-mid warmth setting with restrained top end. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "100 Hz",
+        "low_gain": "+2",
+        "mid_freq": "700 Hz",
+        "mid_gain": "+2",
+        "mid_q": "Broad",
+        "high_freq": "7 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 25
+    },
+    {
+      "folder": "Keys",
+      "name": "Organ Clarity",
+      "comment": "A slight low reduction with a focused mid presence lift. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "40 Hz",
+        "low_gain": "-2",
+        "mid_freq": "1.4 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Middle",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 26
+    },
+    {
+      "folder": "Vocals",
+      "name": "Lead Vocal Smooth",
+      "comment": "Eases presence-region bite and adds a touch of air. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "-2",
+        "mid_freq": "2.8 kHz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "14 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 27
+    },
+    {
+      "folder": "Vocals",
+      "name": "Backing Vocal Blend",
+      "comment": "Tucks low weight and softens top end for a supporting layer. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "-2",
+        "mid_freq": "1 kHz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 28
+    },
+    {
+      "folder": "Vocals",
+      "name": "Spoken Voice Warmth",
+      "comment": "Adds gentle body and a small clarity lift. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "100 Hz",
+        "low_gain": "+2",
+        "mid_freq": "1.4 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 29
+    },
+    {
+      "folder": "Mix",
+      "name": "Mix Low End Tidy",
+      "comment": "Small low shelf trim with a broad low-mid reduction. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "40 Hz",
+        "low_gain": "-2",
+        "mid_freq": "350 Hz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 30
+    },
+    {
+      "folder": "Mix",
+      "name": "Mix Low End Support",
+      "comment": "Gentle low shelf weight while leaving midrange flat. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "+2",
+        "mid_freq": "1 kHz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 31
+    },
+    {
+      "folder": "Mix",
+      "name": "Mix Presence",
+      "comment": "A restrained upper-mid lift with neutral shelves. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "2 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 32
+    },
+    {
+      "folder": "Mix",
+      "name": "Mix Top Softener",
+      "comment": "A small high shelf reduction to soften an overly bright balance. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "1 kHz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "-2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 33
+    },
+    {
+      "folder": "Mastering",
+      "name": "Master Gentle Lift",
+      "comment": "Small broad low and high shelf lifts; check headroom after EQ. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "+2",
+        "mid_freq": "1 kHz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "14 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 34
+    },
+    {
+      "folder": "Mastering",
+      "name": "Master Gentle Trim",
+      "comment": "A subtle low shelf reduction and gentle top softening. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "40 Hz",
+        "low_gain": "-2",
+        "mid_freq": "1 kHz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "-2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 35
+    },
+    {
+      "folder": "Mastering",
+      "name": "Master Midrange Focus",
+      "comment": "A restrained broad midrange lift with neutral shelves. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "1.4 kHz",
+        "mid_gain": "+2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "0",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 36
+    },
+    {
+      "folder": "Mastering",
+      "name": "Master Smooth Balance",
+      "comment": "Small broad low-mid and high reductions for a dense or bright mix. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "500 Hz",
+        "mid_gain": "-2",
+        "mid_q": "Broad",
+        "high_freq": "10 kHz",
+        "high_gain": "-2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 37
+    },
+    {
+      "folder": "Mastering",
+      "name": "Master Air",
+      "comment": "A mild high shelf lift for a slightly more open overall balance. Starting point only; use by ear and recheck output level.",
+      "values": {
+        "low_freq": "60 Hz",
+        "low_gain": "0",
+        "mid_freq": "1 kHz",
+        "mid_gain": "0",
+        "mid_q": "Broad",
+        "high_freq": "14 kHz",
+        "high_gain": "+2",
+        "in_l": "On",
+        "in_r": "On"
+      },
+      "number": 38
+    }
+  ]
+}
